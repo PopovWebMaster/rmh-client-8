@@ -19,6 +19,8 @@ const CountOfAllDurationComponent = ( props ) => {
     } = props;
 
     let [ allDurationSec, setAllDurationSec ] = useState( 0 );
+    let [ durationSec, setDurationSec ] = useState( 0 );
+
 
     useEffect( () => {
 
@@ -26,17 +28,23 @@ const CountOfAllDurationComponent = ( props ) => {
 
             let sec = 0;
 
+            let durSec = 0;
+
             for( let i = 0; i < filteredList.length; i++ ){
                 let { type, segmentRealDuration } = filteredList[ i ];
                 if( type === 'movie' ){
                     sec = sec + (segmentRealDuration.ms/1000);
+                    durSec = segmentRealDuration.ms/1000;
                 };
             };
 
             setAllDurationSec( sec );
+            setDurationSec( durSec );
 
         }else{
             setAllDurationSec( 0 );
+            setDurationSec( 0 );
+
         };
 
 
@@ -46,33 +54,53 @@ const CountOfAllDurationComponent = ( props ) => {
 
 
 
-    return (
+    return (<>
+            <div className = 'DDW_CountOfAllDuration'>
+                <p>Хрон:</p>
 
-        <div className = 'DDW_CountOfAllDuration'>
+                <div className = 'DDW_CountOfAllDuration_wrap' >
+                    <span className = 'dur_title'>sec</span>
+                    <input
+                        type = 'text'
+                        value = { durationSec }
+                        onChange = { () => {} }
+                    />
+                </div>
 
-            <p>Общий хронометраж:</p>
+                <div className = 'DDW_CountOfAllDuration_wrap' >
+                    <span className = 'dur_title'>time</span>
+                    <input
+                        type = 'text'
+                        value = { convert_sec_to_time( durationSec ) }
+                        onChange = { () => {} }
+                    />
+                </div>
 
-            <div className = 'DDW_CountOfAllDuration_wrap' >
-                <span className = 'dur_title'>sec</span>
-                <input
-                    type = 'text'
-                    value = { allDurationSec }
-                    onChange = { () => {} }
-                />
             </div>
 
-            <div className = 'DDW_CountOfAllDuration_wrap' >
-                <span className = 'dur_title'>time</span>
-                <input
-                    type = 'text'
-                    value = { convert_sec_to_time( allDurationSec ) }
-                    onChange = { () => {} }
-                />
-            </div>
+            <div className = 'DDW_CountOfAllDuration'>
+                <p>Общий хронометраж:</p>
 
-        </div>
-        
-    )
+                <div className = 'DDW_CountOfAllDuration_wrap' >
+                    <span className = 'dur_title'>sec</span>
+                    <input
+                        type = 'text'
+                        value = { allDurationSec }
+                        onChange = { () => {} }
+                    />
+                </div>
+
+                <div className = 'DDW_CountOfAllDuration_wrap' >
+                    <span className = 'dur_title'>time</span>
+                    <input
+                        type = 'text'
+                        value = { convert_sec_to_time( allDurationSec ) }
+                        onChange = { () => {} }
+                    />
+                </div>
+
+            </div>
+    </>)
 
 };
 

@@ -42,29 +42,40 @@ export class LogListClass{
     RunProcessing(){
 
         for( let i = 0; i < this.log_list.length; i++ ){
-
-            let { type } = this.log_list[i].attributes;
-
-            if( type === TYPE.MOVIE ){
-                this.Movie.AddItem( this.log_list[i] );
-            }else if(  type === TYPE.TITLE_OBJECT  ){
-                this.Title.AddItem( this.log_list[i] );
-            }else{
-                if( type.indexOf( 'Video' ) !== -1 ){
-                    this.Movie.AddItemTypeVideo( this.log_list[i] );
-                }else{
-                    console.dir( 'отловленная дичь!!!!!!!!!!' );
-                    console.dir( 'объект - говно' );
-                    console.dir( this.log_list[i] );
-                    console.dir( 'объект - норм (предыдущий)' );
+            if( this.log_list[i].type === 'text' ){
+                console.dir("хер его знает что это за ошибка и какого хера она тут. Игнорим её");
+                console.dir( this.log_list[i] );
+                console.dir( 'для примера нормальный сосед' );
+                if( this.log_list[i - 1 ] ){
+                    console.dir( 'this.log_list[i - 1]' );
                     console.dir( this.log_list[i - 1] );
+
+                }else if( this.log_list[ i + 1 ]){
+                    console.dir( 'this.log_list[i + 1]' );
+                    console.dir( this.log_list[i + 1] );
+                };
+            }else{
+                let { type } = this.log_list[i].attributes;
+                
+                if( type === TYPE.MOVIE ){
+                    this.Movie.AddItem( this.log_list[i] );
+                }else if(  type === TYPE.TITLE_OBJECT  ){
+                    this.Title.AddItem( this.log_list[i] );
+                }else{
+                    if( type.indexOf( 'Video' ) !== -1 ){
+                        this.Movie.AddItemTypeVideo( this.log_list[i] );
+                    }else{
+                        console.dir( 'отловленная дичь!!!!!!!!!!' );
+                        console.dir( 'объект - говно' );
+                        console.dir( this.log_list[i] );
+                        console.dir( 'объект - норм (предыдущий)' );
+                        console.dir( this.log_list[i - 1] );
+                    };
+
                 };
 
-            };
-
-
-
-            this.FileDate.AddItem( this.log_list[i] );
+                this.FileDate.AddItem( this.log_list[i] );
+            }
 
         };
 

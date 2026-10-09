@@ -14,6 +14,8 @@ import { InputAppNum } from './../InputAppNum/InputAppNum.js';
 
 import { ROUTE } from './../../../../../../../../config/routes.js';
 
+import { FlashingCompanyName } from './../../../../../../../../components/FlashingCompanyName/FlashingCompanyName.js';
+
 const A_HeaderComponent = ( props ) => {
 
     let {
@@ -30,6 +32,13 @@ const A_HeaderComponent = ( props ) => {
         <div className = 'A_Header'>
             <h4>Заявка №:</h4>
             <InputAppNum />
+
+            <FlashingCompanyName 
+                isOpen = { true }
+                style = {{
+                    marginLeft: '1em'
+                }}
+            />
 
             <div className = 'A_Header_last'>
                  <div className = 'A_BackCross'>

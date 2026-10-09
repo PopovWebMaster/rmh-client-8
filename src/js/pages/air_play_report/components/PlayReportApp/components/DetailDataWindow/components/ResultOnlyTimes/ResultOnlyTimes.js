@@ -15,7 +15,7 @@ const ResultOnlyTimesComponent = ( props ) => {
     } = props;
 
     let [ val, setVal ] = useState( '' );
-    let [ view, setView ] = useState( 'string' ); // 'string' 'column'
+    let [ view, setView ] = useState( 'column' ); // 'string' 'column'
 
     useEffect( () => {
         let str = '';

@@ -1,7 +1,7 @@
 
 import store from './../redux/store.js';
 
-let sendCount = 0;
+
 
 export const send_request_to_server = ( params ) => {
     let {
@@ -36,6 +36,8 @@ export const send_request_to_server = ( params ) => {
     data_complete.currentPage = currentPage;
     data_complete.companyAlias = currentCompanyAlias;
 
+    let sendCount = 0;
+
     if( IS_DEVELOPMENT ){
 
         data_complete.route = `${currentPage}/${route}`;
@@ -64,6 +66,10 @@ export const send_request_to_server = ( params ) => {
     };
 
     const send = async () => {
+
+        // console.dir( 'data_complete' );
+        // console.dir( data_complete );
+
         try {
             const response = await fetch( url, {
                 method: 'post',  
@@ -80,9 +86,12 @@ export const send_request_to_server = ( params ) => {
                 let data_respons = await response.json();
                 successCallback( data_respons );
                 sendCount = 0;
+                isError = false;
             }else{
 
-                // send();
+                sendCount++;
+                isError = true;
+
                 let conf = confirm( 'Ошибка соединения, попробовать снова?' );
                 if( conf ){
                     send();
@@ -91,9 +100,13 @@ export const send_request_to_server = ( params ) => {
                 };
 
                 errorCallback( response );
+                
             };
 
         } catch (error) {
+
+            sendCount++;
+            // isError = true;
 
             let conf = confirm( 'Ошибка соединения, попробовать снова?' );
             if( conf ){
@@ -118,15 +131,27 @@ export const send_request_to_server = ( params ) => {
     };
 
     if( isError ){
+        // if( sendCount < 3 ){
+        //     send();
+        // }else{
+        //     // sendCount = 0;
+        //     let conf = confirm( 'Ошибка соединения, попробовать снова?' );
+        //     if( conf ){
+        //         send();
+        //     }else{
 
+        //     };
+        // };
     }else{
-
+        send();
+        
+/*
         if( sendCount < 3 ){
             send();
         }else{
             sendCount = 0;
         };
-        
+        */
     };
 
 }

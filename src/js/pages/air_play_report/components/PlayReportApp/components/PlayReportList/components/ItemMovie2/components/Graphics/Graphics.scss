@@ -10,7 +10,8 @@
 
         li{
             font-size: 0.7em;
-            color: #474747;display: flex;
+            color: #474747;
+            display: flex;
             justify-content: flex-end;
 
             .PRL_ItemGraphics_item_markIn{
@@ -22,16 +23,29 @@
 
                 width: 4em;
 
+                display: flex;
+                justify-content: flex-end;
+
                 .PRL_ItemGraphics_item_markInsec{
                     font-weight: normal;
                     font-size: 0.9em;
                     padding: 0 0.3em;
                 }
 
+                
+
                 .PRL_ItemGraphics_item_input{
                     width: 10em;
                     font-family: SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
                 }
+            }
+
+            .PRL_ItemGraphics_item_input_name{
+                flex-grow: 1;
+                max-width: 100%;
+                font-family: SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
+                outline: none;
+                text-align: right;
             }
 
             

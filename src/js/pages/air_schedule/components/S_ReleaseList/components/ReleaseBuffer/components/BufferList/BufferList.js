@@ -104,7 +104,10 @@ const BufferListComponent = ( props ) => {
         if( grid_event_id !== null ){
 
             let elem = document.querySelector( `.schEventContainer[data-grid-event-id="${grid_event_id}"]` );
-            elem.classList.add( 'isLighter_2' );
+            if( elem ){
+                elem.classList.add( 'isLighter_2' );
+            };
+            
 
         }
         
@@ -115,7 +118,10 @@ const BufferListComponent = ( props ) => {
         if( grid_event_id !== null ){
 
             let elem = document.querySelector( `.schEventContainer[data-grid-event-id="${grid_event_id}"]` );
-            elem.classList.remove( 'isLighter_2' );
+            if( elem ){
+                elem.classList.remove( 'isLighter_2' );
+            };
+            
 
         }
     }
@@ -265,22 +271,6 @@ const BufferListComponent = ( props ) => {
         };
 
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

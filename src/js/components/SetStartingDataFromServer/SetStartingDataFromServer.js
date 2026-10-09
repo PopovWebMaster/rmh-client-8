@@ -32,57 +32,54 @@ const SetStartingDataFromServerComponent = ( props ) => {
 
         setSpinnerIsActive( true );
 
-//         let elem = document.getElementById( 'starting_data_hidden' );
+        let elem = document.getElementById( 'startingDataJson' );
 
-//         console.dir( elem );
+        function saccess( resp ){
+            console.dir( 'resp' );
+            console.dir( resp );
 
-//         // JSON.stringify( elem.innerText );
+            set_starting_response_to_store( resp );
+            setIsReady( true );
+            setSpinnerIsActive( false );
+        }
 
-//  console.dir( JSON.parse( elem.innerText ) );
+        if( elem ){
+            // console.dir( 'elem' );
+            // console.dir( elem.innerText );
+
+            const obj = JSON.parse(elem.innerText);
+
+            console.dir( 'obj startingDataJson' );
+            console.dir( obj );
+
+            saccess( obj );
+
+            elem.remove();
+
+            
+        }else{
+            send_request_to_server( {
+                route: 'get-starting-data',
+                data: {},
+                successCallback: ( resp ) => {
+                    saccess( resp );
+                    // console.dir( 'resp' );
+                    // console.dir( resp );
+
+                    // set_starting_response_to_store( resp );
+                    // setIsReady( true );
+                    // setSpinnerIsActive( false );
+
+                },
+            } );
+        };
+
+       
 
 
-        // let route = 'get-starting-data';
-
-        // switch( currentPage ){
-        //     case ROUTE.PAGE.AIR_MAIN:
-        //         route = `${ currentCompanyAlias }/get-starting-data`;
-        //         break;
-
-        //     case ROUTE.PAGE.AIR_SCHEDULE:
-        //         route = `${ currentCompanyAlias }/get-starting-data`;
-        //         break;
-
-        //     case ROUTE.PAGE.AIR_APPLICATION:
-        //         route = `${ currentCompanyAlias }/get-starting-data`;
-        //         break;
-
-        //     case ROUTE.PAGE.AIR_LAYOUT:
-        //         route = `${ currentCompanyAlias }/get-starting-data`;
-        //         break;
-
-        //     case ROUTE.PAGE.AIR_PLAY_REPORT:
-        //         route = `${ currentCompanyAlias }/get-starting-data`;
-        //         break;
-
-        //     case ROUTE.PAGE.AIR_LOGS:
-        //         route = `${ currentCompanyAlias }/get-starting-data`;
-        //         break;
-        // }
 
 
-        send_request_to_server( {
-            route: 'get-starting-data',
-            data: {},
-            successCallback: ( resp ) => {
-                console.dir( 'resp' );
-                console.dir( resp );
 
-                set_starting_response_to_store( resp );
-                setIsReady( true );
-                setSpinnerIsActive( false );
-
-            },
-        } );
 
     }, [])
 

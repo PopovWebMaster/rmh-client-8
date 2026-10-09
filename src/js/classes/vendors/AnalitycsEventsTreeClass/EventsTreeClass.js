@@ -43,6 +43,21 @@ export class EventsTreeClass {
         for( let i = 0; i < filteredList.length; i++ ){
 
             let { eventId } = filteredList[ i ];
+            // let { 
+            //     startTime,
+            //     file,
+            //     // premiere,
+            //     // segmentRealDuration,
+            //     // markIn,
+            //     // fileDuration,
+
+            // } = filteredList[ i ];
+
+            // console.dir( 'filteredList[ i ]' );
+            //     console.dir( filteredList[ i ] );
+
+            // let fileName = file.name;
+
             if( eventId !== null ){
                 let { 
                     startTime,
@@ -55,18 +70,17 @@ export class EventsTreeClass {
                 } = filteredList[ i ];
 
                 let fileName = file.name;
+                
 
                 let { category_id } = eventListById[ eventId ];
 
-                if( tree_list[ category_id ] ){  }else{
+                if( tree_list[ category_id ] ){ }else{
                     tree_list[ category_id ] = {};
                 };
-
 
                 if( tree_list[ category_id ][ eventId ] ){}else{
                     tree_list[ category_id ][ eventId ] = {};
                 };
-
 
                 if( tree_list[ category_id ][ eventId ][ fileName ] ){
 
@@ -75,6 +89,46 @@ export class EventsTreeClass {
                 };
 
                 tree_list[ category_id ][ eventId ][ fileName ].AddData( filteredList[ i ] );
+
+
+
+            }else{
+                // console.dir( 'filteredList[ i ]' );
+                // console.dir( filteredList[ i ] );
+
+                let { 
+                    startTime,
+                    file,
+                    type,
+                    // premiere,
+                    // segmentRealDuration,
+                    // markIn,
+                    // fileDuration,
+
+                } = filteredList[ i ];
+
+                if( type === 'movie' ){
+                    let fileName = file.name;
+
+                    if( tree_list[ null ] ){ }else{
+                        tree_list[ null ] = {};
+                    };
+
+                    if( tree_list[ null ][ null ] ){}else{
+                        tree_list[ null ][ null ] = {};
+                    };
+
+                    if( tree_list[ null ][ null ][ fileName ] ){
+
+                    }else{
+                        tree_list[ null ][ null ][ fileName ] = new TreeFileNameDataClass;
+                    };
+
+                    tree_list[ null ][ null ][ fileName ].AddData( filteredList[ i ] );
+                };
+
+                
+
 
 
 
@@ -108,8 +162,8 @@ export class EventsTreeClass {
         // console.dir( 'tree_list' );
         // console.dir( tree_list );
 
-        // console.dir( 'tree_v2' );
-        // console.dir( tree_v2 );
+        console.dir( 'tree_v2' );
+        console.dir( tree_v2 );
 
 
 

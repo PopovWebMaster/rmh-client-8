@@ -11,6 +11,7 @@ import { WindowControl } from './components/WindowControl/WindowControl.js';
 import { ResultOnlyTimes } from './components/ResultOnlyTimes/ResultOnlyTimes.js';
 import { ResultColsDateAndTime } from './components/ResultColsDateAndTime/ResultColsDateAndTime.js';
 import { ResultTitles } from './components/ResultTitles/ResultTitles.js';
+import { ResultCulculatin } from './components/ResultCulculatin/ResultCulculatin.js';
 
 import { DataDisplayStatusButton } from './components/DataDisplayStatusButton/DataDisplayStatusButton.js';
 
@@ -38,6 +39,9 @@ const DetailDataWindowComponent = ( props ) => {
 
             case 'points':
                 return <ResultTitles />
+
+            case 'calcul':
+                return <ResultCulculatin />
 
             default:
                 return '';
@@ -72,12 +76,22 @@ const DetailDataWindowComponent = ( props ) => {
                         onClick = { () => { setVariant( 'points' ) } }
                     >Points</span>
 
+                    <span
+                        className = { `${ variant === 'calcul'? 'isActive': '' }` }
+                        onClick = { () => { setVariant( 'calcul' ) } }
+                    >Calcul</span>
+
+
+                    
+
                 </div>
 
 
                 { selectVariant( variant ) }
 
-                <CountOfAllDuration />
+                { variant === 'calcul'? '': <CountOfAllDuration /> }
+
+                
   
             </WindowControl>
         </div>  

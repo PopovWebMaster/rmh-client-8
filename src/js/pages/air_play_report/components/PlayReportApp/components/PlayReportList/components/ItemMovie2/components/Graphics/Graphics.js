@@ -34,7 +34,14 @@ const GraphicsComponent = ( props ) => {
 
             let sec = Math.round( (item.startTime.ms - startTime.ms)/1000 );
             return (<li key = { index }>
-                <span className = 'PRL_ItemGraphics_item_file'>{ item.file.name }</span>
+                {/* <span className = 'PRL_ItemGraphics_item_file'>{ item.file.name }</span> */}
+                <input
+                    type = 'text'
+                    className = 'PRL_ItemGraphics_item_input_name'
+                    value = { item.file.name }
+                    onChange = { () => {} }
+                />
+
                 <span className = 'PRL_ItemGraphics_item_markIn'>{ sec }<span className = 'PRL_ItemGraphics_item_markInsec'>sec</span></span>
 
                 <input
