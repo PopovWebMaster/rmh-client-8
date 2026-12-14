@@ -197,6 +197,8 @@ export class DaysClass {
             this.days[ YYYY_MM_DD ].AddTimePoint( time_sec, grid_event_id = null, duration = null );
         };
 
+        // console.dir( this );
+
     }
 
     ToggleRelease( YYYY_MM_DD, sec ){

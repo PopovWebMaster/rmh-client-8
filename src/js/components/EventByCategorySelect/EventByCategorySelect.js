@@ -29,6 +29,7 @@ const EventByCategorySelectComponent = ( props ) => {
         maxDuration = null, // num second
 
         startingIsOpen = false,
+        takeOnlyEvents = null, // null or []
         
 
     } = props;
@@ -53,7 +54,7 @@ const EventByCategorySelectComponent = ( props ) => {
                 setMenuIsOpen( alwaysIsOpen );
             };
             
-            setListTree( get_events_tree_list( maxDuration ) );
+            setListTree( get_events_tree_list( maxDuration, takeOnlyEvents ) );
 
             if( value === null ){
                 setEventNameValue( EVENT_NAME_NOT_SELECTED );
@@ -164,6 +165,17 @@ const EventByCategorySelectComponent = ( props ) => {
 
                 { menuIsOpen? (
                     <div className = 'ECBS_tree_list' style = { { height: `${maxHeight - 2}${maxHeightUnit}`} }>
+
+                        { takeOnlyEvents === null? '': takeOnlyEvents.indexOf( null ) !== -1 ? (
+                            <div className = 'ECBS_itemNoName'>
+                                <span
+                                    className = 'ECBS_itemNoName'
+                                    onClick = { () => { eventClick( null ) } }
+                                >Неопознанные</span>
+                            </div>
+                        ): '' }
+
+
                         { create( listTree ) }
                     </div>
                 ): ''}

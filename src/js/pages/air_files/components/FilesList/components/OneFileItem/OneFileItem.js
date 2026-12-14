@@ -97,6 +97,10 @@ const OneFileItemComponent = ( props ) => {
                 onChange =  { chack }
             />
 
+            <span className = 'FL_OneFileItem_dur'>
+                <span className = 'FL_OneFileItem_dur_val'>{ convert_sec_to_time( fileDuration ) }</span>
+            </span>
+
 
 
             <div className = 'FL_One_FileData_btn'>
@@ -124,9 +128,9 @@ const OneFileItemComponent = ( props ) => {
                 <span className = 'FL_OneFileItem_event' style = { eventStyle }>{ eventName }</span>
             ) }
             
-            <span className = 'FL_OneFileItem_dur'>
+            {/* <span className = 'FL_OneFileItem_dur'>
                 <span className = 'FL_OneFileItem_dur_val'>{ convert_sec_to_time( fileDuration ) }</span>
-            </span>
+            </span> */}
 
             <span className = 'FL_OneFileItem_count'>
                 <span className = 'FL_OneFileItem_count_title'>Повторов:</span>

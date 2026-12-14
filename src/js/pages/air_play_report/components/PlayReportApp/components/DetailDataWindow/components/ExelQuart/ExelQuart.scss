@@ -1,0 +1,18 @@
+.DDW_ExelQuart{
+    font-size: 1em;
+
+    textarea{
+        font-size: .9em;
+        width: calc(100% - 2.1em);
+
+        min-height: 36vh;
+        outline: none;
+
+        color: #000000;
+        padding: 1em 1em;
+        resize: vertical;
+        white-space: pre-wrap;
+    }
+
+
+}

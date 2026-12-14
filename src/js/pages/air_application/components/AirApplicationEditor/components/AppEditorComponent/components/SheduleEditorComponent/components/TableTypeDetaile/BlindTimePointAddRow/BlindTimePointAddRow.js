@@ -45,9 +45,26 @@ const BlindTimePointAddRowComponent = ( props ) => {
     }
 
 
+    // return (
+    //     <div className = 'SB_TTD_BlindTimePointAddRow'>
+    //        { charType === CHAR_TYPE.BLIND? (<div className = 'addTimeWrap'>
+    //             <InputDuration
+    //                 HH = { HH }
+    //                 MM = { MM }
+    //                 SS = { SS }
+    //                 setHH = { setHH }
+    //                 setMM = { setMM }
+    //                 setSS = { setSS }
+    //                 enterHandler = { add_point }
+                
+    //             />
+    //         </div>): '' }
+    //     </div>
+    // )
+
     return (
         <div className = 'SB_TTD_BlindTimePointAddRow'>
-           { charType === CHAR_TYPE.BLIND? (<div className = 'addTimeWrap'>
+           <div className = 'addTimeWrap'>
                 <InputDuration
                     HH = { HH }
                     MM = { MM }
@@ -56,13 +73,27 @@ const BlindTimePointAddRowComponent = ( props ) => {
                     setMM = { setMM }
                     setSS = { setSS }
                     enterHandler = { add_point }
+                    eternalBlur = { true }
                 
                 />
-            </div>): '' }
+            </div>
         </div>
     )
 
 };
+
+        //    { charType === CHAR_TYPE.BLIND? (<div className = 'addTimeWrap'>
+        //         <InputDuration
+        //             HH = { HH }
+        //             MM = { MM }
+        //             SS = { SS }
+        //             setHH = { setHH }
+        //             setMM = { setMM }
+        //             setSS = { setSS }
+        //             enterHandler = { add_point }
+                
+        //         />
+        //     </div>): '' }
 
 export function BlindTimePointAddRow( props ){
 

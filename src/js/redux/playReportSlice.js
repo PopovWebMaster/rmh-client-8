@@ -33,7 +33,7 @@ export const playReportSlice = createSlice({
         dateListSelected: null,
         backligthPrefixList: {},
         detailDataWindow_isOpen: false,
-        detailDataIsActive: false,
+        detailDataIsActive: true,
 
         resultPointsSec: [],
 

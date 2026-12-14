@@ -48,11 +48,12 @@
             position: absolute;
             top: calc( 100% + 0.2em );
             left: 0;
+            height: 65vh;
             background-color: #ffffff;
             border: 1px solid #cacaca;
             border-radius: 0.1em;
             padding: 0.2em;
-            min-width: 30em;
+            min-width: 45vw;
 
             .btnDD_list_item{
                 font-size: 1em;

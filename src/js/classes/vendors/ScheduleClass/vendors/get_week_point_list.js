@@ -20,6 +20,8 @@ export const get_week_point_list = ( event_id, SubApplication ) => {
 
 
 
+
+
     let { layout } = store.getState();
     let { gridDayEventsList, gridDayEventsListById } = layout;
 

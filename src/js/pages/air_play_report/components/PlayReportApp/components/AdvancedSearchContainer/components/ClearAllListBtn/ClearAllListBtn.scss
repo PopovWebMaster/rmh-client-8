@@ -1,0 +1,21 @@
+.PR_ClearAllListBtn{
+    font-size: 1em;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    align-content: center;
+
+    >span{
+        font-size: 0.72em;
+        padding: 0 0.5em 0.3em 0.5em;
+        color: #d36969;
+    }
+    >span:hover{
+        color: #b34646;
+        text-decoration: underline;
+    }
+    >span:active{
+        color: #d36969;
+        text-decoration: none;
+    }
+}

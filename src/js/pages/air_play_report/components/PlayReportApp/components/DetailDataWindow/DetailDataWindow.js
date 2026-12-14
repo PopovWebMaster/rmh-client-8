@@ -12,6 +12,7 @@ import { ResultOnlyTimes } from './components/ResultOnlyTimes/ResultOnlyTimes.js
 import { ResultColsDateAndTime } from './components/ResultColsDateAndTime/ResultColsDateAndTime.js';
 import { ResultTitles } from './components/ResultTitles/ResultTitles.js';
 import { ResultCulculatin } from './components/ResultCulculatin/ResultCulculatin.js';
+import { ExelQuart } from './components/ExelQuart/ExelQuart.js';
 
 import { DataDisplayStatusButton } from './components/DataDisplayStatusButton/DataDisplayStatusButton.js';
 
@@ -43,6 +44,11 @@ const DetailDataWindowComponent = ( props ) => {
             case 'calcul':
                 return <ResultCulculatin />
 
+            case 'exel_quart':
+                return <ExelQuart />
+
+            
+
             default:
                 return '';
         }
@@ -55,7 +61,7 @@ const DetailDataWindowComponent = ( props ) => {
         <div className = 'PR_DetailDataWindow'>
             <WindowControl>
 
-                <DataDisplayStatusButton />
+                {/* <DataDisplayStatusButton /> */}
                 <CurrentDatePointsFormat />
                 <CountOfFiles />
                 <FoundFiles />
@@ -69,7 +75,7 @@ const DetailDataWindowComponent = ( props ) => {
                     <span
                         className = { `${ variant === 'cols_date_time'? 'isActive': '' }` }
                         onClick = { () => { setVariant( 'cols_date_time' ) } }
-                    >Col date-time</span>
+                    >Col d-t</span>
 
                     <span
                         className = { `${ variant === 'points'? 'isActive': '' }` }
@@ -80,6 +86,10 @@ const DetailDataWindowComponent = ( props ) => {
                         className = { `${ variant === 'calcul'? 'isActive': '' }` }
                         onClick = { () => { setVariant( 'calcul' ) } }
                     >Calcul</span>
+                    <span
+                        className = { `${ variant === 'exel_quart'? 'isActive': '' }` }
+                        onClick = { () => { setVariant( 'exel_quart' ) } }
+                    >Exel quart</span>
 
 
                     
@@ -89,7 +99,7 @@ const DetailDataWindowComponent = ( props ) => {
 
                 { selectVariant( variant ) }
 
-                { variant === 'calcul'? '': <CountOfAllDuration /> }
+                { variant === 'calcul'? '': variant === 'exel_quart'? '': <CountOfAllDuration /> }
 
                 
   

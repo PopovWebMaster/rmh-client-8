@@ -28,6 +28,12 @@ export class WeekPointsTemplateClass {
         this.GetAllTimePointsList = this.GetAllTimePointsList.bind(this);
         this.GetPoints = this.GetPoints.bind(this);
         this.GetAllTimePointsGroupList = this.GetAllTimePointsGroupList.bind(this);
+        this.AddBlindTimePointIntoWeek = this.AddBlindTimePointIntoWeek.bind(this);
+        this.CreateTemplateBlockFile = this.CreateTemplateBlockFile.bind(this);
+        this.GetOnlyBlindTimePointsFromWeek = this.GetOnlyBlindTimePointsFromWeek.bind(this);
+
+
+
 
 
 
@@ -61,13 +67,37 @@ export class WeekPointsTemplateClass {
                 break;
 
             case CHAR_TYPE.BLOCK:
-                this.CreateTemplateBlock();
+                // this.CreateTemplateBlock();
+                this.CreateTemplateBlockFile();
+
                 break;
 
             case CHAR_TYPE.FILE:
-                this.CreateTemplateFile();
+                // this.CreateTemplateFile();
+                this.CreateTemplateBlockFile();
+
                 break;
         };
+
+    }
+
+    AddBlindTimePointIntoWeek( TimePoint ){
+        let timePoint = TimePoint.GetData();
+        let week = [ [], [], [], [], [], [], [] ];
+        for( let dayNum = 0; dayNum < 7; dayNum++ ){
+            let day = structuredClone( this.week[ dayNum ] );
+            day.push( { ...timePoint } );
+
+            let day_all = day.sort( ( a, b ) => {
+                if( a.sec > b.sec ){ return 1 }
+                if( a.sec < b.sec ){ return -1 }
+                if( a.sec === b.sec ){ return 0 }
+            } );
+
+            week[ dayNum ] = day_all;
+
+        };
+        this.week = week;
 
     }
 
@@ -87,36 +117,61 @@ export class WeekPointsTemplateClass {
 
     }
 
-    CreateTemplateBlock(){
-        // let { all_time_points, week_point_list } = get_week_point_list( this.Event.id, this.SubApplication.GetReleaseList() );
-        let { all_time_points, week_point_list } = get_week_point_list( this.Event.id, this.SubApplication );
 
+
+    CreateTemplateBlock(){
+        let { all_time_points, week_point_list } = get_week_point_list( this.Event.id, this.SubApplication );
 
         for( let i = 0; i < all_time_points.length; i++ ){
             this.AllTimePoints.AddPoint( all_time_points[ i ] );
         };
-
         this.week = week_point_list;
 
-        
     }
 
     CreateTemplateFile(){
-        // let { all_time_points, week_point_list } = get_week_point_list( this.Event.id, this.SubApplication.GetReleaseList() );
         let { all_time_points, week_point_list } = get_week_point_list( this.Event.id, this.SubApplication );
 
+        for( let i = 0; i < all_time_points.length; i++ ){
+            this.AllTimePoints.AddPoint( all_time_points[ i ] );
+        };
+        this.week = week_point_list;
+    }
 
-        // console.dir( 'all_time_points' );
-        // console.dir( all_time_points );
+    CreateTemplateBlockFile(){
 
-        // console.dir( 'week_point_list' );
-        // console.dir( week_point_list );
+        let blind_week = this.GetOnlyBlindTimePointsFromWeek();
+
+        let week = [ [], [], [], [], [], [], [] ];
+
+        let { all_time_points, week_point_list } = get_week_point_list( this.Event.id, this.SubApplication );
 
         for( let i = 0; i < all_time_points.length; i++ ){
             this.AllTimePoints.AddPoint( all_time_points[ i ] );
         };
 
-        this.week = week_point_list;
+        for( let dayNum = 0; dayNum < 7; dayNum++ ){
+            let arr = [];
+
+            for( let i = 0; i < week_point_list[ dayNum ].length; i++ ){
+                arr.push( { ...week_point_list[ dayNum ][ i ] } );
+            };
+            for( let i = 0; i < blind_week[ dayNum ].length; i++ ){
+                arr.push( { ...blind_week[ dayNum ][ i ] } );
+            };
+
+            let sort_arr = arr.sort( ( a, b ) => {
+                if( a.sec > b.sec ){ return 1 }
+                if( a.sec < b.sec ){ return -1 }
+                if( a.sec === b.sec ){ return 0 }
+            } );
+
+            week[ dayNum ] = sort_arr;
+            
+        };
+
+
+        this.week = week;
 
     }
 
@@ -217,6 +272,20 @@ export class WeekPointsTemplateClass {
 
     GetPoints( dayNum ){
         return [ ...this.week[ dayNum ] ];
+    }
+
+    GetOnlyBlindTimePointsFromWeek(){
+        let blind_week = [ [], [], [], [], [], [], [] ];
+        for( let dayNum = 0; dayNum < 7; dayNum++ ){
+            for( let i = 0; i < this.week[ dayNum ].length; i++ ){
+                let { grid_event_id } = this.week[ dayNum ][ i ];
+                if( grid_event_id === null ){
+                    blind_week[ dayNum ].push( { ...this.week[ dayNum ][ i ] } );
+                };
+            };
+        };
+        return blind_week;
+
     }
 
 

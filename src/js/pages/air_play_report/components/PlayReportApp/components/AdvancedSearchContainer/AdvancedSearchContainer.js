@@ -29,6 +29,7 @@ import { DownloadFromFile } from './components/DownloadFromFile/DownloadFromFile
 import { ActiveTypeSelect } from './components/ActiveTypeSelect/ActiveTypeSelect.js';
 
 import { SelectEventsList } from './components/SelectEventsList/SelectEventsList.js';
+import { ClearAllListBtn } from './components/ClearAllListBtn/ClearAllListBtn.js';
 
 import { SelectedEventsClass } from './vendors/SelectedEventsClass.js';
 import { SearchByEventsButton } from './components/SearchByEventsButton/SearchByEventsButton.js';
@@ -84,6 +85,10 @@ const AdvancedSearchContainerComponent = ( props ) => {
                 setNewRequest( '' );
             };
         };
+    }
+
+    const clearAllList = () => {
+        setAdvancedSearchisRequestList( [] );
     }
 
     const callback = ( response ) => {
@@ -150,6 +155,11 @@ const AdvancedSearchContainerComponent = ( props ) => {
                     onChange =          { changeNewRequest } 
                     buttonAddHandler =  { addRequest }
                     enterHandler =      { addRequest }
+                />
+
+                <ClearAllListBtn
+                    list = { advancedSearchisRequestList }
+                    clickHandler = { clearAllList }
                 />
 
                 <RequestListEdit 

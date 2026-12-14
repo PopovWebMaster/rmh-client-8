@@ -81,6 +81,10 @@ export class GridEventsTableClass {
                     // console.dir( 'points[ point_i ]' );
                     // console.dir( points[ point_i ] );
 
+                    if( grid_event_id === null ){
+                        grid_event_id = `blind_${YYYY_MM_DD}_${sec}`;
+                    }
+
 
                     this.table[ YYYY_MM_DD ][ grid_event_id ] = {
                         grid_event: {
@@ -221,6 +225,9 @@ export class GridEventsTableClass {
             // console.dir( 'dayList' );
             // console.dir( dayList );
 
+
+
+
             // console.dir( 'table' );
             // console.dir( table );
 
@@ -230,6 +237,10 @@ export class GridEventsTableClass {
 
                 for( let sec in timePoints ){
                     let { fill_count, grid_event_id } = timePoints[ sec ];
+
+                    // if( grid_event_id === null ){
+                    //     grid_event_id = `blind_${YYYY_MM_DD}_${sec}`;
+                    // }
 
 
 
@@ -269,6 +280,9 @@ export class GridEventsTableClass {
                 };
 
             };
+
+            // console.dir( 'table>>>>>>>>' );
+            // console.dir( table );
 
             this.table = table;
         };

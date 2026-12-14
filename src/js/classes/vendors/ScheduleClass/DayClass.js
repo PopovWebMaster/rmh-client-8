@@ -113,6 +113,8 @@ export class DayClass {
                 title,
                 grid_event_id,
             } = arr[ i ];
+        //     console.dir( 'arr[ i ]' );
+        // console.dir( arr[ i ] );
 
             obj[ sec ] = get_day_time_point_object( {
                 time,
@@ -120,7 +122,7 @@ export class DayClass {
                 title,
                 fill_count: 0,
                 grid_event_id,
-            } );
+            }, this.YYYY_MM_DD );
 
         };
 
@@ -166,10 +168,14 @@ export class DayClass {
                     let { gridDayEventsListById } = layout;
                     let isActive = false;
 
+                    console.dir( ' !!!!' );
+                    console.dir( this );
+
+
                     if( this.charType === CHAR_TYPE.BLOCK || this.charType === CHAR_TYPE.BLOCK ){
-                        if( gridDayEventsListById[ grid_event_id ] ){
+                        // if( gridDayEventsListById[ grid_event_id ] ){
                             isActive = true;
-                        };
+                        // };
                     }else{
                         isActive = true;
                     };
@@ -387,7 +393,7 @@ export class DayClass {
                     grid_event_id,
                     is_reserved: true,
                     reserved_name: name,
-                });
+                }, this.YYYY_MM_DD);
 
             };
 

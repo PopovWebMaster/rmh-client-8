@@ -39,12 +39,21 @@ const SetMatrixToStoreComponent = ( props ) => {
         let indexY = {};
 
         let rows = [];
+        // console.dir( 'allTimePointsGroupeList' );
+        // console.dir( allTimePointsGroupeList );
+
+        // console.dir( 'dayList' );
+        // console.dir( dayList );
+
         for( let Y = 0; Y < allTimePointsGroupeList.length; Y++ ){
             let { sec_list } = allTimePointsGroupeList[ Y ];
             for( let i = 0; i < sec_list.length; i++ ){
                 indexY[ sec_list[ i ] ] = Y;
             };
             let row = [];
+
+        //     console.dir( 'indexY' );
+        // console.dir( indexY );
             for( let y = 0; y < dayList.length; y++ ){
                 row.push({});
             };
@@ -54,19 +63,15 @@ const SetMatrixToStoreComponent = ( props ) => {
         for( let i = 0; i < dayList.length; i++ ){
             let { timePoints } = dayList[ i ];
             for( let sec in timePoints ){
+
                 let Y = indexY[ sec ];
+
                 rows[ Y ][ i ][ sec ] = { ...timePoints[ sec ] }
             };
         };
 
         setScheduleMatrix( rows );
-
-        // let timerId = setTimeout( () => {
-            setIsReady( true );
-        //     clearTimeout( timerId );
-        // }, 200 );
-
-        
+        setIsReady( true );
 
 
     }, [ 

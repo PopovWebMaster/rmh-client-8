@@ -104,46 +104,4 @@ export const get_filled_matrix = ( empty_matrix, releases, used_sab_app_id ) => 
 
     return result;
 
-
-
-
-    /*
-    let matrix = structuredClone( empty_matrix );
-
-    const add_to_tartix = ( yyyy_mm_dd, start_time, subAppId ) => {
-        output: for( let i = 0; i < matrix.length; i++ ){
-            let { YYYY_MM_DD, rows } = matrix[ i ];
-            if( YYYY_MM_DD === yyyy_mm_dd ){
-                for( let y = 0; y < rows.length; y++ ){
-                    let { interval, sub_app_id, title } = rows[ y ];
-                    let { from, to } = interval;
-                    if( start_time >= from && start_time <= to ){
-                        if( sub_app_id === null ){
-
-                            matrix[ i ].rows[ y ].sub_app_id = subAppId;
-                            break output;
-                        };
-                    };
-                };
-            };
-        };
-    }
-
-    for( let SAI_index = 0; SAI_index < used_sab_app_id.length; SAI_index++ ){
-        let sabAppId = used_sab_app_id[ SAI_index ];
-
-        for( let YYYY_MM_DD in releases ){
-            for( let rel_index = 0; rel_index < releases[ YYYY_MM_DD ].length; rel_index++ ){
-                let { sub_app_id, startTime } = releases[ YYYY_MM_DD ][ rel_index ];
-                if( sub_app_id === sabAppId ){
-                    add_to_tartix( YYYY_MM_DD, startTime, sabAppId );
-                };
-            };
-        };
-
-    };
-
-
-    return matrix;
-*/
 };

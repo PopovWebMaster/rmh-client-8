@@ -16,9 +16,15 @@ export const get_matrix_array = () => {
 
     let rows = get_matrix_rows( releases );
 
+    //     console.dir( 'rows' );
+    // console.dir( rows );
+
 
     let empty_matrix = get_empty_matrix( releases, rows );
     let matrix = get_filled_matrix( empty_matrix, releases, used_sab_app_id );
+
+    // console.dir( 'matrix' );
+    // console.dir( matrix );
 
     return { 
         matrix,

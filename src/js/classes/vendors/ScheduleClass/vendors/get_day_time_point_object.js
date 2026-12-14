@@ -1,7 +1,7 @@
 
 
 
-export const get_day_time_point_object = ( params ) => {
+export const get_day_time_point_object = ( params, YYYY_MM_DD ) => {
 
     let {
         time,
@@ -27,11 +27,14 @@ export const get_day_time_point_object = ( params ) => {
         result.is_reserved = is_reserved;
         result.reserved_name = reserved_name;
 
-        result.fill_count = 0; // !!!!!!!!!!!!!
-
-
-        
+        result.fill_count = 0; // !!!!!!!!!!!!!  
     };
+
+    // 14.12.2026
+    if( grid_event_id === null ){
+        result.grid_event_id = `blind_${YYYY_MM_DD}_${sec}`;
+    };
+
 
     return result;
 

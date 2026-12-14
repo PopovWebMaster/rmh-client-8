@@ -22,6 +22,8 @@ const InputDurationComponent = ( props ) => {
 
         enterHandler = () => {},
 
+        eternalBlur = false,
+
     } = props;
 
     let hhRef = useRef();
@@ -168,6 +170,41 @@ const InputDurationComponent = ( props ) => {
         };
 
         blure_permission = true;
+
+        if( eternalBlur === true ){
+
+            let timerId = setTimeout( () => {
+                let issetFocus = false;
+                for( let i = 0; i < 3; i++ ){
+                    if( i === 0 ){
+                        if ( hhRef.current === document.activeElement ) {
+                            issetFocus = true;
+                            break;
+                        };
+                    };
+                    if( i === 1 ){
+                        if ( mmRef.current === document.activeElement ) {
+                            issetFocus = true;
+                            break;
+                        };
+                    };
+                    if( i === 2 ){
+                        if ( ssRef.current === document.activeElement ) {
+                            issetFocus = true;
+                            break;
+                        };
+                    };
+                };
+
+                if( issetFocus === false ){
+                    hhRef.current.focus();
+                }
+
+                clearTimeout( timerId );
+            }, 200 );
+
+
+        }
        
 
     };

@@ -13,18 +13,41 @@ import { FilterButtonContainer } from './../FilterButtonContainer/FilterButtonCo
 
 // import { set_air_files_to_store } from './../../../../vendors/set_air_files_to_store.js';
 
+import { get_event_by_id } from './../../../../../../helpers/get_event_by_id.js';
+
 const DownloadNamesTXTComponent = ( props ) => {
 
     let {
         issetChackedValues,
         filePrefixList,
         airFiles,
-            airFiles_,
-            filteredList,
+        airFiles_,
+        filteredList,
+
+        periodFrom,
+        periodTo,
     } = props;
 
 
     const click = () => {
+
+        console.dir( props );
+
+        let evnet_name = 'Неопознанные';
+        if( filteredList[ 0 ] ){
+            if( filteredList[ 0 ].event_id ){
+                let event = get_event_by_id( filteredList[ 0 ].event_id );
+                if( event !== null ){
+                    evnet_name = event.name;
+                };
+            };
+        };
+        let petiod = '';
+        let arr_from = periodFrom.split( '-' );
+        let arr_to = periodTo.split( '-' );
+        petiod = `${arr_from[2]}${arr_from[1]}-${arr_to[2]}${arr_to[1]}`;
+
+        let file_name = `${evnet_name} ${petiod}.txt`
 
         let text = '';
         for( let i = 0; i < filteredList.length; i++ ){
@@ -37,7 +60,9 @@ const DownloadNamesTXTComponent = ( props ) => {
         const blob = new Blob([text.trim()], {});
         const downloadLink = document.createElement('a');
         downloadLink.href = URL.createObjectURL(blob);
-        downloadLink.download = `список имён.txt`;
+        // downloadLink.download = `список имён.txt`;
+        downloadLink.download = file_name;
+
         downloadLink.click();
 
 
@@ -75,6 +100,10 @@ export function DownloadNamesTXT( props ){
             airFiles_ = { airFiles_ }
 
             filteredList = { airFiles_.filteredList }
+
+            periodFrom = { airFiles_.periodFrom }
+            periodTo = { airFiles_.periodTo }
+
 
 
             // aaaa = { ( callback ) => { dispatch( aaa( callback ) ) } }

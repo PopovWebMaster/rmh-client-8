@@ -10,6 +10,8 @@ import { selectorData as airFilesSlice, setCurrentFilterEventId, setFilterSearch
 
 import { ScrollContainer } from './../../../../../../components/ScrollContainer/ScrollContainer.js';
 
+import { EventByCategorySelect } from './../../../../../../components/EventByCategorySelect/EventByCategorySelect.js';
+
 
 const FilterEventComponent = ( props ) => {
 
@@ -25,14 +27,14 @@ const FilterEventComponent = ( props ) => {
 
     } = props;
 
-    // console.dir( 'filterItems' );
-    // console.dir( filterItems );
     let [ isOpen, setIsOpen ] = useState( false );
 
     let [ carrentEventName, setCarrentEventName ] = useState( '' );
     let [ carrentEventStyle, setCarrentEventStyle ] = useState( {} );
     let [ carrentCount, setCarrentCount ] = useState( 0 );
 
+
+    let [ eventsUsedList, setEventsUsedList ] = useState([]);
 
 
     useEffect( () => {
@@ -46,14 +48,38 @@ const FilterEventComponent = ( props ) => {
             setCarrentCount( count );
             setCarrentEventStyle( event.style );
             setCarrentEventName( event.name );
+            setEventsUsedList( get_EventsUsedList() )
 
         }else{
             setCarrentCount( 0 );
             setCarrentEventStyle( {} );
             setCarrentEventName( '' );
+            setEventsUsedList( [] );
         };
 
     }, [ currentFilterEventId, airFiles ] );
+
+    const get_EventsUsedList = () => {
+        let result = [];
+        let obj = {};
+
+        for( let category_id in airFilesByEventId ){
+            for( let i = 0; i < airFilesByEventId[ category_id ].length; i++ ){
+                let event_id = airFilesByEventId[ category_id ][ i ].event_id;
+                obj[ event_id ] = true;
+            };
+        };
+
+        for( let event_id in obj ){
+            if( event_id === 'null' ){
+                result.push( null );
+            }else{
+                result.push( Number( event_id ) );
+            };
+        };
+    
+        return result;
+    };
 
     const click = ( id ) => {
         setCurrentFilterEventId( id );
@@ -61,26 +87,26 @@ const FilterEventComponent = ( props ) => {
         setFilterSearchValue( '' );
     };
 
-    const create = ( arr ) => {
-        let div = arr.map( ( item, index ) => {
-            let { event, count } = item;
+    // const create = ( arr ) => {
+    //     let div = arr.map( ( item, index ) => {
+    //         let { event, count } = item;
 
-            return (
-                <div
-                    className = 'btnDD_list_item'
-                    key = { index }
-                    onClick = { () => { click( event.id ) } }
-                >
-                    <span className = 'name' style = { event.style }>{ event.name }</span>
-                    <span className = 'count'>{ count }</span>
-                </div>
-            );
+    //         return (
+    //             <div
+    //                 className = 'btnDD_list_item'
+    //                 key = { index }
+    //                 onClick = { () => { click( event.id ) } }
+    //             >
+    //                 <span className = 'name' style = { event.style }>{ event.name }</span>
+    //                 <span className = 'count'>{ count }</span>
+    //             </div>
+    //         );
 
-        } );
+    //     } );
 
-        return div;
+    //     return div;
 
-    }
+    // }
 
     return (
         <div className = 'FL_FilterEvent'>
@@ -93,9 +119,18 @@ const FilterEventComponent = ( props ) => {
                     ></span>
                     { isOpen? (
                         <div className = 'btnDD_list'>
-                            <ScrollContainer height = '60vh' >
+
+                            <EventByCategorySelect
+                                isOpen = { isOpen }
+                                value = { currentFilterEventId }
+                                changeHandler = { click }
+                                maxHeight = { 60 } 
+                                startingIsOpen = { true }
+                                takeOnlyEvents = { eventsUsedList }
+                            />
+                            {/* <ScrollContainer height = '60vh' >
                                 { create( filterItems ) }
-                            </ScrollContainer>
+                            </ScrollContainer> */}
                         </div>
                     ) : '' }
                 </div>

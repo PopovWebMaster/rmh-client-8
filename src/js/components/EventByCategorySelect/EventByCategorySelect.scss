@@ -101,6 +101,25 @@
             overflow: auto;
             z-index: 1000;
 
+
+            .ECBS_itemNoName{
+                font-size: 1em;
+                margin: 0.1em 0;
+                .ECBS_itemNoName{
+                    font-size: 0.8em;
+                    background-color: #818181;
+                    color: #ffffff;
+                    padding: 0.2em 0.6em;
+                    border-radius: 0.1em;
+                    cursor: pointer;
+                    user-select: none;
+                    margin: 0.1em 0 0.1em 1.6em;
+                }
+                .ECBS_itemNoName:hover{
+                    background-color: #343434;
+                }
+            }
+
             // li{
             //     font-size: .7em;
             //     color: #181818;

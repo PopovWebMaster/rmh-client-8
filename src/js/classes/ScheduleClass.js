@@ -102,7 +102,7 @@ export class ScheduleClass extends ScheduleMethodsClass {
 
         this.SetDayListToStore();
 
-        // console.dir( this );
+        console.dir( this );
         
 
     }
@@ -134,6 +134,7 @@ export class ScheduleClass extends ScheduleMethodsClass {
     }
 
     ReleaseToggle( YYYY_MM_DD, sec ){
+        console.dir( '<<<<<<<<<<<<<<<<<<<<<<' );
         this.Days.ToggleRelease( YYYY_MM_DD, sec );
         this.SetDayListToStore();
         set_to_store( 'isChanged', true );

@@ -38,6 +38,8 @@ const SearchPeriodComponent = ( props ) => {
         let curM = get_current_month();
         let prevM = get_preview_month();
 
+        get_pre_preview_month();
+
         setCurrentMonthName( MONTH_NANES[ curM.num ] );
         setCurrentMonthValue( curM.year_month );
 
@@ -74,6 +76,41 @@ const SearchPeriodComponent = ( props ) => {
         return result;
     }
 
+    const get_pre_preview_month = () => {
+        let result = null;
+
+        console.dir({
+            min_year, max_year,
+            min_month,
+            max_month
+        });
+        if( min_year < max_year ){
+            if( max_month > 2 ){
+                result = {
+                    num: max_month - 2,
+                    year_month: `${max_year}-${String( max_month - 2 ).padStart( 2, '0' )}`,
+                };
+            }else{
+                let m = 24-max_month-2;
+                result = {
+                    num: m,
+                    year_month: `${max_year-1}-${m}`,
+                };
+            };
+        }else if( min_year === max_year ){
+            let preview = max_month - 2;
+
+            if( min_month <= preview ){
+                result = {
+                    num: preview,
+                    year_month: `${max_year}-${String( preview ).padStart( 2, '0' )}`,
+                };
+
+            };
+        };
+        return result;
+    }
+
     const get_preview_month = () => {
         let result = null;
         if( min_year < max_year ){
@@ -105,6 +142,7 @@ const SearchPeriodComponent = ( props ) => {
     return (
         <>{ !calendarIsOpen && searchValue !== ''? (
             <div className = 'PR_SearchPeriod'>
+
 
                 { previewMonthValue === false? '': (
                     <div onClick = { click_preview_month }>

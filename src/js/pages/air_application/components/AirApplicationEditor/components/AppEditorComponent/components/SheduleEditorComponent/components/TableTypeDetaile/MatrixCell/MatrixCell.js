@@ -51,6 +51,8 @@ const MatrixCellComponent = ( props ) => {
         
     } = props;
 
+    
+
     let [ value, setValue ] = useState( '' );
     let [ isFilled, setIsFilled ] = useState( false );
     let [ isReserved, setIsReserved ] = useState( false );
@@ -133,6 +135,8 @@ const MatrixCellComponent = ( props ) => {
     };
 
     const click = ( e ) => {
+
+        console.dir( props );
         let className = e.target.classList[ 0 ];
 
         if( className === 'environment' ){

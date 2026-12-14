@@ -23,13 +23,10 @@ export const downloadExcel = ( params ) => {
     let { currentSubApplication } = store.getState();
     let { modeMix } = currentSubApplication;
 
-
     let {
         matrix,
         used_sub_app_id
     } = get_matrix_array();
-
-
 
     let ExcelMediaPlanMix = new ExcelMediaPlanMixClass();
 
@@ -42,15 +39,6 @@ export const downloadExcel = ( params ) => {
         mediaName,
     });
 
-
-    // ExcelMediaPlanMix.SetModeMixStatus( modeMix );
-    // ExcelMediaPlanMix.SetTableHeader( tableHeader );
-    // ExcelMediaPlanMix.SetExecutor( executor );
-    // ExcelMediaPlanMix.SetCustomer( customer );
-    // ExcelMediaPlanMix.SetPrice( price );
-    // ExcelMediaPlanMix.SetPricePrime( pricePrime );
-
-    // ExcelMediaPlanMix.SetMediaName( mediaName );
     ExcelMediaPlanMix.SetSubAppList( used_sub_app_id );
     ExcelMediaPlanMix.SetMatrix( matrix );
 

@@ -152,10 +152,10 @@ export class ScheduleMethodsClass {
             list_groupe = this.WeekPointsTemplate.GetAllTimePointsGroupList( true );
         };
 
-        // console.dir( 'allTimePointsList' );
+        // console.dir( 'list' );
         // console.dir( list );
 
-        //         console.dir( 'allTimePointsGroupeList' );
+        // console.dir( 'list_groupe' );
         // console.dir( list_groupe );
 
 
@@ -166,10 +166,10 @@ export class ScheduleMethodsClass {
 
     SetDayListToStore(){
         let dayList = this.Days.GetDayList();
+
         set_to_store( 'dayList', dayList );
 
         this.GridEventsTable.UpdateTable( dayList );
-
         this.GridEventsTable.SetTableToStore();
 
         let allReleaseLength = this.Days.GetAllReleaseLength();
@@ -185,13 +185,38 @@ export class ScheduleMethodsClass {
 
     AddNewTimePoint( sec ){
 
-        this.WeekPointsTemplate.AllTimePoints.AddPoint( sec );
+        // console.dir( '>>>>>>>>>>>>>>>>>>>>>>>>>>>>' );
+
+        let TimePoint = this.WeekPointsTemplate.AllTimePoints.AddPoint( sec );
+
+//         let TimePointList = this.WeekPointsTemplate.AllTimePoints.GetTimePointList();
+        
+// console.dir( 'TimePointList <<<<<<<<<<<<<<<<<<<<<<<<<' );
+//         console.dir( TimePointList );
 
         this.WeekPointsTemplate.CreateTemplate(); // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+        if( this.Event.type === CHAR_TYPE.BLOCK || this.Event.type === CHAR_TYPE.FILE ){
+            if( TimePoint !== null ){
+                this.WeekPointsTemplate.AddBlindTimePointIntoWeek( TimePoint );
+            };
+            
+        };
+
+        // console.dir( 'this.WeekPointsTemplate' );
+        // console.dir( this.WeekPointsTemplate );
+        
         this.SetAllTimePointsListToStore();
         this.Days.AddTimePointInAllDays( sec );
         this.SetDayListToStore();
+
+         
         set_to_store( 'isChanged', true );
+
+        // console.dir( 'this >>>>>>>>>>>>' );
+        // console.dir( this );
+
 
     }
 
