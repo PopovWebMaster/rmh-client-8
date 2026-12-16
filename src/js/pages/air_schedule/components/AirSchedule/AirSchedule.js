@@ -34,6 +34,7 @@ import { SaveScheduleButton } from './../SaveScheduleButton/SaveScheduleButton.j
 import { ScheduleInfoAlertMessage } from './../ScheduleInfoAlertMessage/ScheduleInfoAlertMessage.js';
 
 
+
 window.onbeforeunload = ( ev ) => {
             ev.preventDefault();
             return ev.returnValue = 'Are you sure you want to close?';

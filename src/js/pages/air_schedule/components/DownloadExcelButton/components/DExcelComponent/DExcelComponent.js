@@ -13,7 +13,8 @@ import { get_filter_list_from_events_list } from './../../vendors/get_filter_lis
 
 import { ExportTypeButtons } from './../ExportTypeButtons/ExportTypeButtons.js';
  
-import { HighlightFiles } from './../HighlightFiles/HighlightFiles.js';
+// import { HighlightFiles } from './../HighlightFiles/HighlightFiles.js';
+import { HighlightFilesAdvanced } from './../HighlightFilesAdvanced/HighlightFilesAdvanced.js';
 import { ExportFilterList } from './../ExportFilterList/ExportFilterList.js';
 import { ExportRunButton } from './../ExportRunButton/ExportRunButton.js';
 import { ExportExcelViewType } from './../ExportExcelViewType/ExportExcelViewType.js';
@@ -49,6 +50,19 @@ const DExcelComponentComponent = ( props ) => {
             let eventsList = StoreScheduleResultEvents.GetAllUsedEvents();
             setAllFiles( StoreScheduleResultEvents.GetAllUsedFiles( eventsList ) );
             setFilterList( get_filter_list_from_events_list( eventsList ) );
+
+
+            StoreScheduleResultEvents.CreateStatistics();
+
+            let categoryTree = StoreScheduleResultEvents.GetCategoryTree();
+
+            console.dir( 'categoryTree' );
+            console.dir( categoryTree );
+
+            console.dir( 'get_filter_list_from_events_list( eventsList )' );
+            console.dir( get_filter_list_from_events_list( eventsList ) );
+
+
 
         }else{
             setFilterList( [] );
@@ -126,7 +140,7 @@ const DExcelComponentComponent = ( props ) => {
             />
 
             { exportType === 'schedule'? (
-                <HighlightFiles
+                <HighlightFilesAdvanced
                     allUsedFiles =      { allUsedFiles }
                     setAllUsedFiles =   { setAllUsedFiles }
                     allFiles =          { allFiles }

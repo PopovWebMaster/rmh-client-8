@@ -1,0 +1,28 @@
+.S_BacklightFileButton{
+    font-size: 1em;
+    flex-grow: 0;
+    margin-right: 1em;
+
+    .S_BacklightFileButton_btn{
+        font-size: 1em;
+
+        padding: 0.28em 0.8em 0.2em 0.6em;
+        border-radius: 0.1em;
+        background-color: #016edc;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        align-content: center;
+
+        .icon{
+            font-size: 0.78em;
+            color: #343434;
+        }
+
+        .text{
+            font-size: 0.7em;
+            color: #dfcbcb;
+        }
+    }
+}

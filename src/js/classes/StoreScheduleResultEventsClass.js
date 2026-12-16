@@ -1,9 +1,10 @@
 
 import { SSRE_Methods } from './vendors/StoreScheduleResultEventsClass/SSRE_Methods.js';
+import { SSRE_StatistycsClass } from './vendors/StoreScheduleResultEventsClass/SSRE_StatistycsClass.js';
 import { ScheduleEventClass } from './vendors/StoreScheduleResultEventsClass/ScheduleEventClass.js';
 
 import store from './../redux/store.js';
-import { setScheduleEventsList, setScheduleEventsListIsChanged, setScheduleEventBySectors, setInfoMessageText } from './../redux/scheduleResultSlise.js';
+import { setScheduleEventsList, setScheduleEventsListIsChanged, setScheduleEventBySectors } from './../redux/scheduleResultSlise.js';
 
 import { divide_day_into_sectors } from './vendors/StoreScheduleResultEventsClass/divide_day_into_sectors.js';
 import { add_empty_segments_and_types } from './vendors/StoreScheduleResultEventsClass/add_empty_segments_and_types.js';
@@ -11,14 +12,14 @@ import { add_empty_segments_and_types } from './vendors/StoreScheduleResultEvent
 
 // import { adjust_startTime_in_day_list } from './vendors/StoreScheduleResultEventsClass/adjust_startTime_in_day_list.js';
 import { adjust_startTime_in_list_v2 } from './vendors/StoreScheduleResultEventsClass/adjust_startTime_in_list_v2.js';
-import { get_remaining_place_for_key_block } from './vendors/StoreScheduleResultEventsClass/get_remaining_place_for_key_block.js';
+// import { get_remaining_place_for_key_block } from './vendors/StoreScheduleResultEventsClass/get_remaining_place_for_key_block.js';
 
 import { get_last_grid_event_id_from_store } from './vendors/StoreScheduleResultEventsClass/get_last_grid_event_id_from_store.js';
 
 // import { setCounterList } from './../redux/countersSlise.js';
 
 import { EVENT_TYPE, MIN_EVENT_DURATION_SEC } from './../config/layout.js';
-import { RELEASE_TYPE } from './../config/scheduleResult.js';
+// import { RELEASE_TYPE } from './../config/scheduleResult.js';
 
 import { EventsDayCountersClass } from './EventsDayCountersClass.js';
 import { NewGridEventGroupClass } from './vendors/StoreScheduleResultEventsClass/NewGridEventGroupClass.js';
@@ -35,11 +36,21 @@ export class StoreScheduleResultEventsClass extends SSRE_Methods{
 
         this.NewGridEventGroup = null;
 
+        this.Statistycs = null;
+
+        
+
 
         this.lastGridEventId = get_last_grid_event_id_from_store();
 
         this.CreateFromGridEvents = this.CreateFromGridEvents.bind(this);
         this.CreateList = this.CreateList.bind(this);
+        this.CreateStatistics = this.CreateStatistics.bind(this);
+
+
+        
+
+
         this.SetListToStore = this.SetListToStore.bind(this);
         this.SetListToStoreOnlySaccess = this.SetListToStoreOnlySaccess.bind(this);
         this.GetListBySectors = this.GetListBySectors.bind(this);
@@ -64,6 +75,13 @@ export class StoreScheduleResultEventsClass extends SSRE_Methods{
         this.GetAllUsedFiles = this.GetAllUsedFiles.bind(this);
 
         this.SetDurationForEmptyGridEvent = this.SetDurationForEmptyGridEvent.bind(this);
+
+        this.GetFilesTree = this.GetFilesTree.bind(this);
+        this.GetEventsTree = this.GetEventsTree.bind(this);
+        this.GetCategoryTree = this.GetCategoryTree.bind(this);
+
+
+
 
 
 
@@ -166,6 +184,28 @@ export class StoreScheduleResultEventsClass extends SSRE_Methods{
 
         return newGroupIndex;
     }
+
+    CreateStatistics(){
+        this.Statistycs = new SSRE_StatistycsClass();
+
+        this.Statistycs.CreateTreeFromList( this.list );
+
+
+    }
+
+    GetFilesTree(){
+        return this.Statistycs.GetFilesTree();
+    }
+
+    GetEventsTree(){
+        return this.Statistycs.GetEventsTree();
+    }
+    GetCategoryTree(){
+        return this.Statistycs.GetCategoryTree();
+    }
+
+
+    
 
     AddReleasesFromNewGridEvent( gridEventId, groupIndex = 0 ){
         for( let i = 0; i < this.list.length; i++ ){
@@ -615,19 +655,8 @@ export class StoreScheduleResultEventsClass extends SSRE_Methods{
         let obj = {};
 
         for( let i = 0; i < this.list.length; i++ ){
-            // if( gridEventsOnly === null ){
-                let { eventId } = this.list[ i ];
-                obj[ eventId ] = true;
-            // }else{
-            //     let { gridEventId } = this.list[ i ];
-            //     if( gridEventsOnly[ gridEventId ] === true ){
-            //         let { eventId } = this.list[ i ];
-            //         obj[ eventId ] = true;
-            //     }
-                
-            // };
-            // let { eventId } = this.list[ i ];
-            // obj[ eventId ] = true;
+            let { eventId } = this.list[ i ];
+            obj[ eventId ] = true;
         };
 
         let result = [];
@@ -686,6 +715,8 @@ export class StoreScheduleResultEventsClass extends SSRE_Methods{
         };
         this.list = newList;
     }
+
+     
 
     
     
